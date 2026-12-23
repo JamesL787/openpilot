@@ -11,6 +11,7 @@ from opendbc.car.structs import car
 from opendbc.car.hyundai.values import CAR as HYUNDAI_CAR, UNSUPPORTED_LONGITUDINAL_CAR
 from opendbc.car.subaru.values import CAR as SUBARU_CAR, SubaruFlags
 from opendbc.car.toyota.values import CAR as TOYOTA_CAR, ToyotaFlags
+from opendbc.sunnypilot.car.honda.values_ext import HondaFlagsSP
 from opendbc.sunnypilot.car.interfaces import has_bsm
 from opendbc.sunnypilot.car.tesla.values import TeslaFlagsSP
 from openpilot.common.params import Params
@@ -42,6 +43,7 @@ CAPABILITY_FIELDS = (
   "has_stop_and_go",
   "stock_longitudinal",
   "device_type",
+  "honda_eps_angle_available",
   "subaru_has_sng",
   "hyundai_alpha_long_available",
   "toyota_enhanced_bsm_available",
@@ -67,6 +69,7 @@ CAPABILITY_LABELS: dict[str, str] = {
   "has_stop_and_go": "Stop and Go",
   "stock_longitudinal": "stock longitudinal",
   "device_type": "Device type",
+  "honda_eps_angle_available": "Honda EPS angle firmware",
   "subaru_has_sng": "Subaru Stop-and-Go available",
   "hyundai_alpha_long_available": "Hyundai Alpha Longitudinal available",
   "toyota_enhanced_bsm_available": "Toyota Enhanced BSM available",
@@ -88,6 +91,7 @@ CAR_CAPABILITY_FIELDS = (
   "has_bsm",
   "tesla_has_vehicle_bus",
   "has_stop_and_go",
+  "honda_eps_angle_available",
   "subaru_has_sng",
   "hyundai_alpha_long_available",
   "toyota_tss2",
@@ -217,6 +221,7 @@ def generate_capabilities(params: Params | None = None) -> dict:
       caps["icbm_available"] = bool(CP_SP.intelligentCruiseButtonManagementAvailable)
       caps["has_icbm"] = bool(CP_SP.intelligentCruiseButtonManagementAvailable) and params.get_bool("IntelligentCruiseButtonManagement")
       caps["tesla_has_vehicle_bus"] = bool(CP_SP.flags & TeslaFlagsSP.HAS_VEHICLE_BUS)
+      caps["honda_eps_angle_available"] = caps["brand"] == "honda" and bool(CP_SP.flags & HondaFlagsSP.EPS_ANGLE)
     except Exception:
       cloudlog.exception("capabilities: failed to deserialize CarParamsSPPersistent")
 

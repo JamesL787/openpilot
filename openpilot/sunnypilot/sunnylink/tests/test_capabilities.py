@@ -12,7 +12,10 @@ the same commit so the bump shows up in code review.
 """
 from __future__ import annotations
 
-
+from opendbc.car.structs import car
+from opendbc.sunnypilot.car.honda.values_ext import HondaFlagsSP
+from openpilot.cereal import custom
+from openpilot.common.params import Params
 from openpilot.sunnypilot.sunnylink.capabilities import (
   CAPABILITY_DEFAULTS,
   CAPABILITY_FIELDS,
@@ -87,6 +90,13 @@ class TestOpaquePerBrandFlags(OpenpilotTestCase):
 
   def test_toyota_tss2_default_false(self, caps):
     assert caps["toyota_tss2"] is False
+
+  def test_honda_eps_angle_available(self):
+    params = Params()
+    for brand, flags, expected in (("honda", HondaFlagsSP.EPS_ANGLE, True), ("honda", 0, False), ("hyundai", HondaFlagsSP.EPS_ANGLE, False)):
+      params.put("CarParamsPersistent", car.CarParams.new_message(brand=brand).to_bytes(), block=True)
+      params.put("CarParamsSPPersistent", custom.CarParamsSP.new_message(flags=int(flags)).to_bytes(), block=True)
+      assert generate_capabilities(params)["honda_eps_angle_available"] is expected
 
 
 class TestCapabilitiesShape(OpenpilotTestCase):

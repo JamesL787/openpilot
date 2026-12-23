@@ -2166,6 +2166,35 @@
     }
   ],
   "vehicle_settings": {
+    "honda": {
+      "title": "Honda / Acura Settings",
+      "description": "",
+      "items": [
+        {
+          "key": "HondaEpsAngleMode",
+          "widget": "toggle",
+          "title": "EPS Angle Steering (Alpha)",
+          "description": "sunnypilot will steer to an angle instead of a torque. Only for vehicles with angle firmware installed on the EPS. This is an alpha feature. Use at your own risk.",
+          "visibility": [
+            {
+              "type": "capability",
+              "field": "honda_eps_angle_available",
+              "equals": true
+            }
+          ],
+          "enablement": [
+            {
+              "type": "offroad_only"
+            },
+            {
+              "type": "capability",
+              "field": "honda_eps_angle_available",
+              "equals": true
+            }
+          ]
+        }
+      ]
+    },
     "hyundai": {
       "title": "Hyundai / Kia / Genesis Settings",
       "description": "",
